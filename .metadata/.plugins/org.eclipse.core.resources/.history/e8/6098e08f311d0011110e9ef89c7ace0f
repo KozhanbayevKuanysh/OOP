@@ -1,0 +1,5 @@
+package lab2.problem3.model;
+
+public class Account {
+
+}

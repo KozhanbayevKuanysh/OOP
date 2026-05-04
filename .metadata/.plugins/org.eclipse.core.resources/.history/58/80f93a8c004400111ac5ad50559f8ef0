@@ -1,0 +1,39 @@
+package utils;
+
+import system.UniversitySystem;
+import java.io.*;
+import java.util.logging.Logger;
+
+public class Database {
+
+    private static final String FILE_PATH = "university_data.ser";
+    private static final Logger logger = Logger.getLogger(Database.class.getName());
+
+    public static void saveData() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_PATH))) {
+            oos.writeObject(UniversitySystem.getInstance());
+            logger.info("Data successfully saved to " + FILE_PATH);
+            System.out.println("✅ System data saved successfully.");
+        } catch (IOException e) {
+            logger.severe("Failed to save data: " + e.getMessage());
+            System.err.println("❌ Error saving data: " + e.getMessage());
+        }
+    }
+
+    public static void loadData() {
+        File file = new File(FILE_PATH);
+        if (!file.exists()) {
+            System.out.println("ℹ️ No saved data found. Starting with empty system.");
+            return;
+        }
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            UniversitySystem loadedSystem = (UniversitySystem) ois.readObject();
+            // Merge or replace instance if needed (careful with Singleton)
+            System.out.println("✅ System data loaded successfully from " + FILE_PATH);
+        } catch (IOException | ClassNotFoundException e) {
+            logger.severe("Failed to load data: " + e.getMessage());
+            System.err.println("❌ Error loading data: " + e.getMessage());
+        }
+    }
+}

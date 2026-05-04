@@ -1,0 +1,36 @@
+package users;
+
+import enums.Language;
+import enums.ManagerType;
+import java.util.*;
+
+public class Manager extends Employee {
+    private ManagerType type; // Теперь будет использоваться
+
+    public Manager(int id, String fullName, String login, String password,
+                   Language language, double salary, ManagerType type) {
+        super(id, fullName, login, password, language, salary);
+        this.type = type;
+    }
+
+    public ManagerType getType() {
+        return type;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + ", Manager Type: " + type;
+    }
+
+    public void assignCourse(Teacher teacher, String courseName) {
+        teacher.addCourse(courseName);
+        System.out.println("Manager assigned course " + courseName + " to " + teacher.getFullName());
+    }
+
+    public void generateReport(List<User> users) {
+        System.out.println("===== UNIVERSITY REPORT =====");
+        for (User user : users) {
+            System.out.println(user);
+        }
+    }
+}

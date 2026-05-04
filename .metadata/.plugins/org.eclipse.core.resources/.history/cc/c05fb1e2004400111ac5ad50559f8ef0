@@ -1,0 +1,31 @@
+package utils;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class Logger {
+
+    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    public static void logInfo(String message) {
+        System.out.println("[" + LocalDateTime.now().format(formatter) + "] INFO: " + message);
+    }
+
+    public static void logWarning(String message) {
+        System.out.println("[" + LocalDateTime.now().format(formatter) + "] WARNING: " + message);
+    }
+
+    public static void logError(String message) {
+        System.err.println("[" + LocalDateTime.now().format(formatter) + "] ERROR: " + message);
+    }
+
+    public static void logDebug(String message) {
+        if (isDebugMode()) {
+            System.out.println("[" + LocalDateTime.now().format(formatter) + "] DEBUG: " + message);
+        }
+    }
+
+    private static boolean isDebugMode() {
+        return System.getProperty("debug", "false").equalsIgnoreCase("true");
+    }
+}

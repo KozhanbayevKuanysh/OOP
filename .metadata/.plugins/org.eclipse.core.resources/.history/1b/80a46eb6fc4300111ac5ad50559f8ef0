@@ -1,0 +1,10 @@
+package users;
+import enums.Language;
+public class Employee extends User {
+    protected double salary;
+
+    public Employee(int id, String fullName, String login, String password, Language language, double salary) {
+        super(id, fullName, login, password, language);
+        this.salary = salary;
+    }
+}

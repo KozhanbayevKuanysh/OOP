@@ -1,0 +1,75 @@
+package models;
+
+import users.Teacher;
+import users.Student;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+public class RecommendationLetter implements Serializable, Printable {
+
+    private String letterId;
+    private Teacher author;
+    private Student student;
+    private String content;
+    private String date;
+
+    public RecommendationLetter(Teacher author, Student student, String content) {
+        this.letterId = "REC" + System.currentTimeMillis();
+        this.author = author;
+        this.student = student;
+        this.content = content;
+        this.date = LocalDateTime.now().toString();
+    }
+
+    @Override
+    public void print() {
+        System.out.println("=== RECOMMENDATION LETTER ===");
+        System.out.println("To Whom It May Concern:");
+        System.out.println(content);
+        System.out.println("\nBest regards,");
+        System.out.println(author.getFullName());
+        System.out.println("Date: " + date);
+    }
+
+    @Override
+    public void generatePDF() {
+        System.out.println("Generating PDF for Recommendation Letter " + letterId + " ...");
+        // In real project you can use iText or PDFBox here
+        print();
+    }
+
+    public Teacher getAuthor() {
+        return author;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof RecommendationLetter)) return false;
+        RecommendationLetter that = (RecommendationLetter) o;
+        return Objects.equals(letterId, that.letterId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(letterId);
+    }
+
+    @Override
+    public String toString() {
+        return "RecommendationLetter for " + student.getFullName() + " by " + author.getFullName();
+    }
+}

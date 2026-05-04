@@ -1,0 +1,33 @@
+package users;
+
+import enums.Language;
+import enums.TeacherPosition;
+import java.util.*;
+
+public class Teacher extends Employee {
+    private TeacherPosition position;
+    private List<String> courses = new ArrayList<>();
+
+    public Teacher(int id, String fullName, String login, String password,
+                   Language language, double salary, TeacherPosition position) {
+        super(id, fullName, login, password, language, salary);
+        this.position = position;
+    }
+
+    public TeacherPosition getPosition() {
+        return position;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + ", Position: " + position;
+    }
+
+    public void addCourse(String courseName) {
+        courses.add(courseName);
+    }
+
+    public void showCourses() {
+        System.out.println(fullName + " teaches: " + courses);
+    }
+}

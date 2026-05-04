@@ -1,0 +1,28 @@
+import users.*;
+import enums.*;
+import system.UniversitySystem;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        UniversitySystem system = UniversitySystem.getInstance();
+
+        Admin admin = new Admin(1, "Assylzhan Admin", "admin", "123", Language.EN);
+        Student student = new Student(2, "Akerke Student", "ali", "111", Language.RU, 3.5);
+        Teacher teacher = new Teacher(3, "Dariya Teacher", "dana", "222", 
+                                     Language.EN, 500000, TeacherPosition.PROFESSOR);
+        Manager manager = new Manager(4, "Aman Manager", "manager", "333", 
+                                     Language.KZ, 700000, ManagerType.OR);
+
+        List<User> allUsers = system.getUsers();
+        admin.addUser(allUsers, admin);
+        admin.addUser(allUsers, student);
+        admin.addUser(allUsers, teacher);
+        admin.addUser(allUsers, manager);
+
+        manager.assignCourse(teacher, "OOP");
+        teacher.showCourses();
+        
+        manager.generateReport(allUsers);
+    }
+}

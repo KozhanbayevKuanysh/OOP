@@ -1,0 +1,2 @@
+Invalid number: a+6
+Missing operand: 6+

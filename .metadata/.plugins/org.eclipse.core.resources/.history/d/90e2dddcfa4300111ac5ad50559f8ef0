@@ -1,0 +1,17 @@
+package exceptions;
+
+import java.io.Serializable;
+
+public class MaxCreditsExceededException extends Exception implements Serializable {
+    private final int currentCredits;
+    private final int maxCredits = 21;
+
+    public MaxCreditsExceededException(int currentCredits) {
+        super(String.format("Cannot register: maximum 21 credits exceeded. Current: %d", currentCredits));
+        this.currentCredits = currentCredits;
+    }
+
+    public int getCurrentCredits() {
+        return currentCredits;
+    }
+}

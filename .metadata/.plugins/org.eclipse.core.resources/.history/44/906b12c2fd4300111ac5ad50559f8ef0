@@ -1,0 +1,60 @@
+package system;
+
+import research.ResearchPaper;
+import enums.JournalCategory;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+
+public class ResearchJournal implements Observable, Serializable {
+    private String journalId;
+    private String name;
+    private JournalCategory category;
+    private List<ResearchPaper> papers = new ArrayList<>();
+    private List<Observer> subscribers = new ArrayList<>();
+    private String issn;
+    private int foundedYear;
+
+    public ResearchJournal(String journalId, String name, JournalCategory category, String issn) {
+        this.journalId = journalId;
+        this.name = name;
+        this.category = category;
+        this.issn = issn;
+    }
+
+    public void publishPaper(ResearchPaper paper) {
+        papers.add(paper);
+        notifyObservers(paper);
+    }
+
+    @Override
+    public void subscribe(Observer observer) {
+        if (!subscribers.contains(observer)) subscribers.add(observer);
+    }
+
+    @Override
+    public void unsubscribe(Observer observer) {
+        subscribers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(ResearchPaper paper) {
+        for (Observer s : subscribers) s.update(paper, this.name);
+    }
+
+    public List<ResearchPaper> getPapers() { return papers; }
+    public List<Observer> getSubscribers() { return subscribers; }
+
+    public ResearchPaper getTopCitedPaper() {
+        if (papers.isEmpty()) return null;
+        return Collections.max(papers, Comparator.comparingInt(ResearchPaper::getCitations));
+    }
+
+    @Override
+    public String toString() {
+        return "ResearchJournal{" + "name='" + name + '\'' + ", category=" + category + '}';
+    }
+}

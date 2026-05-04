@@ -1,0 +1,52 @@
+package system;
+
+import users.User;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Main system class (Singleton) according to UML
+ */
+public class UniversitySystem implements Serializable {
+
+    private static UniversitySystem instance;
+    private List<User> users = new ArrayList<>();
+
+    private UniversitySystem() {}
+
+    public static UniversitySystem getInstance() {
+        if (instance == null) {
+            instance = new UniversitySystem();
+        }
+        return instance;
+    }
+
+    public List<User> getUsers() {
+        return new ArrayList<>(users);
+    }
+
+    public void addUser(User user) {
+        if (user != null && !users.contains(user)) {
+            users.add(user);
+        }
+    }
+
+    public User login(String email, String password) {
+        for (User user : users) {
+            if (user.login(email, password)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public User findUserById(String id) {
+        for (User user : users) {
+            if (user.getId().equals(id)) {
+                return user;
+            }
+        }
+        return null;
+    }
+}

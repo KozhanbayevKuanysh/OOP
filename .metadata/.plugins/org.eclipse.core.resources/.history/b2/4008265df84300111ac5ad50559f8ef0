@@ -1,0 +1,17 @@
+package exceptions;
+
+import java.io.Serializable;
+
+public class MaxFailsExceededException extends Exception implements Serializable {
+
+    private int failCount;
+
+    public MaxFailsExceededException(String message, int failCount) {
+        super(message);
+        this.failCount = failCount;
+    }
+
+    public int getFailCount() {
+        return failCount;
+    }
+}

@@ -1,0 +1,63 @@
+package research;
+
+import enums.CitationFormat;
+import java.io.Serializable;
+import java.util.List;
+import java.util.Objects;
+
+public class ResearchPaper implements Serializable, Comparable<ResearchPaper> {
+    private String paperId;
+    private String title;
+    private List<String> authors;
+    private String journal;
+    private int pages;
+    private String date;
+    private String doi;
+    private int citations;
+    private String paperAbstract; 
+
+    public ResearchPaper(String paperId, String title, List<String> authors, String journal, int pages, String date, String doi) {
+        this.paperId = paperId;
+        this.title = title;
+        this.authors = authors;
+        this.journal = journal;
+        this.pages = pages;
+        this.date = date;
+        this.doi = doi;
+        this.citations = 0;
+    }
+
+    public String getCitation(CitationFormat format) {
+        if (format == CitationFormat.BIBTEX) {
+            return String.format("@article{%s, title={%s}, author={%s}, journal={%s}, year={%s}}",
+                    paperId, title, String.join(" and ", authors), journal, date);
+        }
+        return String.format("%s. \"%s\". %s, %s. DOI: %s",
+                String.join(", ", authors), title, journal, date, doi);
+    }
+
+    public void addCitation() { this.citations++; }
+
+    public int getCitations() { return citations; }
+    public String getTitle() { return title; }
+    public String getDate() { return date; }
+    public int getPages() { return pages; }
+    public String getDoi() { return doi; }
+    public String getJournal() { return journal; }
+    public List<String> getAuthors() { return authors; }
+
+    public int compareTo(Object o) {
+        ResearchPaper other = (ResearchPaper) o;
+        return Integer.compare(other.citations, this.citations);
+    }
+
+    @Override
+    public String toString() {
+        return "ResearchPaper{" + "title='" + title + '\'' + ", citations=" + citations + '}';
+    }
+
+	@Override
+	public int compareTo(ResearchPaper o) {
+		return 0;
+	}
+}

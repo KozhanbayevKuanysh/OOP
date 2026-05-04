@@ -1,0 +1,197 @@
+package users;
+
+import enums.Language;
+import enums.TeacherPosition;
+import enums.UrgencyLevel;
+import models.Course;
+import models.Lesson;
+import models.Mark;
+import models.Attendance; 
+import research.ResearchPaper;
+import research.ResearchProject;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+
+public class Teacher extends Employee implements Serializable {
+
+    private TeacherPosition position;
+    private List<Course> courses = new ArrayList<>();
+    private double rating = 0.0;
+    private int ratingCount = 0;
+    private List<ResearchPaper> papers = new ArrayList<>();
+    private List<ResearchProject> projects = new ArrayList<>();
+
+    public Teacher(String id, String firstName, String lastName, String email, 
+                   String password, Language language, TeacherPosition position) {
+        super(id, firstName, lastName, email, password, language);
+        this.position = position;
+    }
+
+    // Course Management 
+    
+    public List<Course> viewCourses() {
+        return new ArrayList<>(courses);
+    }
+
+    public void manageCourse(Course course) {
+        if (course != null && !courses.contains(course)) {
+            courses.add(course);
+            course.addTeacher(this);
+        }
+    }
+
+    /**
+     * Put mark for student in a specific course
+     */
+    public void putMark(Student student, Course course, Mark mark) {
+        if (student != null && course != null && mark != null) {
+            course.addMark(mark);
+            student.addMark(mark);
+            System.out.println("Mark added for " + student.getFullName() + " in " + course.getName());
+        }
+    }
+
+    public List<Student> viewStudents() {
+        // Return all students from all courses of this teacher
+        List<Student> allStudents = new ArrayList<>();
+        for (Course course : courses) {
+            allStudents.addAll(course.getStudents());
+        }
+        return allStudents;
+    }
+
+    // ====================== Rating ======================
+
+    public double getRating() {
+        return ratingCount == 0 ? 0.0 : rating / ratingCount;
+    }
+
+    public void addRating(double newRating) {
+        if (newRating >= 1.0 && newRating <= 5.0) {
+            this.rating += newRating;
+            this.ratingCount++;
+        }
+    }
+
+    public boolean isProfessor() {
+        return position == TeacherPosition.PROFESSOR;
+    }
+
+    public TeacherPosition getPosition() {
+        return position;
+    }
+
+    // ====================== Research Methods (from Researcher) ======================
+
+    public void addPaper(ResearchPaper paper) {
+        if (paper != null && !papers.contains(paper)) {
+            papers.add(paper);
+        }
+    }
+
+    public List<ResearchPaper> getPapers() {
+        return new ArrayList<>(papers);
+    }
+
+    public List<ResearchProject> getProjects() {
+        return new ArrayList<>(projects);
+    }
+
+    public void printPapers(Comparator<ResearchPaper> comparator) {
+        List<ResearchPaper> sortedPapers = new ArrayList<>(papers);
+        sortedPapers.sort(comparator);
+        System.out.println("Research papers of " + getFullName() + ":");
+        for (ResearchPaper p : sortedPapers) {
+            System.out.println(p);
+        }
+    }
+
+    public ResearchPaper getTopCitedPaper() {
+        return papers.stream()
+                .max(Comparator.comparingInt(ResearchPaper::getCitations))
+                .orElse(null);
+    }
+
+    public int calculateHIndex() {
+        // Simple h-index calculation (can be improved)
+        List<ResearchPaper> sorted = new ArrayList<>(papers);
+        sorted.sort((a, b) -> Integer.compare(b.getCitations(), a.getCitations()));
+
+        int h = 0;
+        for (int i = 0; i < sorted.size(); i++) {
+            if (sorted.get(i).getCitations() >= i + 1) {
+                h = i + 1;
+            } else {
+                break;
+            }
+        }
+        return h;
+    }
+
+    // ====================== Other Methods from UML ======================
+
+    public void sendComplaint(Student student, UrgencyLevel urgency, String description) {
+        // TODO: Implement Complaint class later
+        System.out.println("Complaint sent to Dean about " + student.getFullName() 
+                + " with urgency: " + urgency);
+    }
+
+    public String generateReport(Course course) {
+        return "Report for course: " + course.getName() + 
+               " | Students: " + course.getStudents().size();
+    }
+
+    public String generateMarksReport(Course course) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Marks Report for ").append(course.getName()).append("\n");
+        for (Mark mark : course.getMarks()) {
+            sb.append(mark).append("\n");
+        }
+        return sb.toString();
+    }
+
+    public void putAttendance(Student student, Lesson lesson, boolean isPresent, String date) {
+        // TODO: Implement Attendance class (bonus)
+        System.out.println("Attendance marked for " + student.getFullName() 
+                + " in " + lesson.getLessonType() + ": " + (isPresent ? "Present" : "Absent"));
+    }
+
+    public List<Attendance> viewAttendance(Course course) {
+        // TODO: Return attendance list when Attendance class is implemented
+        System.out.println("Viewing attendance for course: " + course.getName());
+        return new ArrayList<>();
+    }
+
+    public RecommendationLetter writeRecommendationLetter(Student student, String content) {
+        // TODO: Implement RecommendationLetter class (bonus)
+        System.out.println("Recommendation letter written for " + student.getFullName());
+        return null; // placeholder
+    }
+
+    // ====================== Utility ======================
+
+    @Override
+    public String toString() {
+        return super.toString() + 
+               ", Position: " + position + 
+               ", Rating: " + String.format("%.2f", getRating()) +
+               ", Courses: " + courses.size();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Teacher)) return false;
+        if (!super.equals(o)) return false;
+        Teacher teacher = (Teacher) o;
+        return Objects.equals(position, teacher.position);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), position);
+    }
+}

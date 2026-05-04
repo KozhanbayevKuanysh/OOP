@@ -1,0 +1,48 @@
+package research;
+
+import exceptions.NonResearcherJoinException;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class ResearchProject implements Serializable {
+    private String projectId;
+    private String topic;
+    private List<ResearchPaper> publishedPapers = new ArrayList<>();
+    private List<Researcher> participants = new ArrayList<>();
+
+    public ResearchProject(String projectId, String topic) {
+        this.projectId = projectId;
+        this.topic = topic;
+    }
+
+    public void addParticipant(Object person) throws NonResearcherJoinException {
+        if (!(person instanceof Researcher)) {
+            throw new NonResearcherJoinException("Only researchers can join this project.");
+        }
+        participants.add((Researcher) person);
+    }
+
+    public void addPaper(ResearchPaper p) {
+        publishedPapers.add(p);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ResearchProject)) return false;
+        ResearchProject that = (ResearchProject) o;
+        return Objects.equals(projectId, that.projectId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(projectId);
+    }
+
+    @Override
+    public String toString() {
+        return "ResearchProject{" + "topic='" + topic + '\'' + ", papersCount=" + publishedPapers.size() + '}';
+    }
+}

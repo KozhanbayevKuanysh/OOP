@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="java.util.Scanner"/>
+    <fullyQualifiedTypeName name="java.lang.System"/>
+    <fullyQualifiedTypeName name="lab2.problem1.partB.model.Book"/>
+    <fullyQualifiedTypeName name="lab2.problem1.partB.model.LibraryItem"/>
+    <fullyQualifiedTypeName name="java.util.Objects"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.Position"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.Bishop"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.King"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.Knight"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.Queen"/>
+    <fullyQualifiedTypeName name="lab2.problem2.model.Pawn"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="java.util.ListIterator"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="users.User"/>
+</qualifiedTypeNameHistroy>

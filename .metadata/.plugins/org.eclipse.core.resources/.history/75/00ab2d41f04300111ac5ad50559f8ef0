@@ -1,0 +1,15 @@
+package users;
+import enums.Language;
+public class Student extends User {
+    private double gpa;
+
+    public Student(int id, String fullName, String login, String password, Language language, double gpa) {
+        super(id, fullName, login, password, language);
+        this.gpa = gpa;
+    }
+
+    public double getGpa() {
+        return gpa;
+    }
+}
+

@@ -1,0 +1,39 @@
+package system;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class News implements Serializable {
+    private String newsId;
+    private String title;
+    private String content;
+    private String topic;
+    private List<String> comments = new ArrayList<>();
+    private boolean isPinned;
+    private Object author; 
+    private String publishDate;
+
+    public News(String newsId, String title, String content, String topic, Object author) {
+        this.newsId = newsId;
+        this.title = title;
+        this.content = content;
+        this.topic = topic;
+        this.author = author;
+        this.isPinned = false;
+    }
+
+    public void addComment(String comment) { comments.add(comment); }
+    public void pin() { this.isPinned = true; }
+    public void unpin() { this.isPinned = false; }
+    public boolean isPinned() { return isPinned; }
+    public boolean isResearchTopic() { return "Research".equalsIgnoreCase(topic); }
+    public List<String> getComments() { return comments; }
+    public Object getAuthor() { return author; } 
+    
+    @Override
+    public String toString() {
+        return (isPinned ? "[PINNED] " : "") + "News: " + title;
+    }
+}

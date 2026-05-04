@@ -1,0 +1,20 @@
+1. What is the core difference between a class and an interface?
+
+A class is a plan that explains what an object is and how it works.
+It contains both data and the code for its methods. 
+
+An interface is like a contract. 
+It only lists what an object can do, the method names, but does not provide the actual code for those actions.
+   
+2. Can interfaces have fields? If yes, what are the implicit modifiers for them?
+
+Yes, interfaces fields are always - public static final 
+This means they act as constants that stay the same for any class using the interface.
+
+3. Can a class implement multiple interfaces? Explain why this is useful.
+
+Yes, a class can implement many interfaces at the same time. This is helpful for a few reasons.
+In my opinion, main reason is a class can follow many different sets of rules without the problems of inheriting from multiple parents.
+An object can perform many roles. For example, a UniStudent can have CanHavePizza, CanHaveRetake, Movable.
+
+It makes codes more flexible, because you can focus on what an object does rather than exactly what it is.

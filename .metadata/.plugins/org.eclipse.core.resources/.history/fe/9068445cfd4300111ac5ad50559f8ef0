@@ -1,0 +1,26 @@
+package users;
+
+import enums.Language;
+import java.util.*;
+
+public class Admin extends User {
+    public Admin(int id, String fullName, String login, String password, Language language) {
+        super(id, fullName, login, password, language);
+    }
+
+    public void addUser(List<User> users, User user) {
+        users.add(user);
+        System.out.println(user.getFullName() + " added.");
+    }
+
+    public void removeUser(List<User> users, int id) {
+        users.removeIf(user -> user.getId() == id);
+        System.out.println("User removed.");
+    }
+
+    public void showAllUsers(List<User> users) {
+        for (User user : users) {
+            System.out.println(user);
+        }
+    }
+}
